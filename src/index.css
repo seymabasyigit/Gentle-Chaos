@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --vermilion: #B80D09;
+    --vermilion-deep: #960805;
+    --ivory: #f2ecdf;
+    --ivory-soft: rgba(242, 236, 223, 0.78);
+    --ivory-muted: rgba(242, 236, 223, 0.56);
+    --ink: #170a09;
+    --font-display: "Noto Serif Display", "Bodoni Moda", Georgia, serif;
+    --font-editorial-italic: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+    --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-jp: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--vermilion);
+    color: var(--ivory);
+    font-family: var(--font-sans);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-display);
+  font-stretch: 80%;
+  font-variation-settings: "wght" 632, "wdth" 80;
+  font-synthesis: none;
+}
+
+.font-editorial.italic {
+  font-family: var(--font-editorial-italic);
+  font-stretch: normal;
+  font-variation-settings: normal;
+  font-optical-sizing: auto;
+}
+
+.font-jp {
+  font-family: var(--font-jp);
+}
+
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Rich organic fine-grain vermilion paper texture (#B80D09) matching the editorial reference — zero geometric pattern */
+.vermilion-canvas {
+  background-color: #B80D09;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='grainDark'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0.35 0 0 0 0.55  0 0.35 0 0 0.55  0 0 0.35 0 0.55  0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23grainDark)' opacity='0.52'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cfilter id='paperTooth'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.26' numOctaves='3' seed='14' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23paperTooth)' opacity='0.26'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 92% 88% at 50% 46%, #C1100B 0%, #B80D09 56%, #9E0905 100%);
+  background-repeat: repeat, repeat, no-repeat;
+  background-size: 220px 220px, 320px 320px, 100% 100%;
+  background-blend-mode: multiply, soft-light, normal;
+}
+
+/* Global tactile fine-art print grain unifying the entire composition */
+.editorial-paper-grain {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='fineTooth'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23fineTooth)' opacity='0.36'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+  opacity: 0.44;
+}
+
+/* Tactile letterpress dark-ink panel texture for curatorial sheets & drawers */
+.textured-ink-panel {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='i'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23i)' opacity='0.14'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+@keyframes sparkleBreath {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.52;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.96;
+  }
+}
+
+.sparkle-glint {
+  animation: sparkleBreath 4.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 4px rgba(255, 253, 248, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-glint {
+    animation: none;
+  }
+}
+
+/* Monumental typography vertical stretch matching the Didone editorial poster */
+.living-wordmark-desktop {
+  font-family: var(--font-display);
+  font-weight: 632;
+  font-stretch: 80%;
+  font-variation-settings: "wght" 632, "wdth" 80;
+  color: var(--ivory);
+  line-height: 0.78;
+  letter-spacing: -0.025em;
+  user-select: none;
+}
+
+/* Custom sleek range input for the discreet Motion Control Panel */
+input[type="range"].koi-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: rgba(242, 236, 223, 0.24);
+  outline: none;
+  border-radius: 1px;
+  cursor: pointer;
+}
+
+input[type="range"].koi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #f2ecdf;
+  border: 1px solid rgba(23, 10, 9, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].koi-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+}
+
+input[type="range"].koi-slider::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+  background: #f2ecdf;
+  border: 1px solid rgba(23, 10, 9, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom thin scrollbar inside control drawer */
+.koi-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.koi-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.koi-scroll::-webkit-scrollbar-thumb {
+  background: rgba(242, 236, 223, 0.22);
+  border-radius: 3px;
+}
+
+.koi-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 236, 223, 0.38);
+}

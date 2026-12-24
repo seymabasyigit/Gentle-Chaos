@@ -1,0 +1,8 @@
+{
+  "name": "Remix LIVING ART",
+  "description": "An immersive interactive WebGL digital art installation featuring five photorealistic butterfly koi with non-repeating procedural swimming and real-time GLSL organic deformation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
