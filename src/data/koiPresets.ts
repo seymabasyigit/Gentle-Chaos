@@ -5,6 +5,13 @@ import type {
   KoiMotionParams,
 } from '../types/koi';
 
+const BASE_URL = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const withBase = (assetRelativePath: string): string =>
+  `${BASE_URL}${assetRelativePath.replace(/^\/+/, '')}`;
+
 export const DEFAULT_GLOBAL_PARAMS: GlobalMotionParams = {
   overallSpeed: 1.0,
   motionComplexity: 1.0,
@@ -37,9 +44,10 @@ export const KOI_DEFINITIONS: KoiDefinition[] = [
     name: 'Kohaku',
     japaneseName: '紅白',
     varietyLabel: '1 紅白 Kohaku',
-    assetPath: '/assets/aistudio/koi-kohaku-v3.png',
-    backupAssetPath:
-      '/assets/aistudio/Gemini_Generated_Image_dd5e0b462dacecd0_07c3fd83.png',
+    assetPath: withBase('assets/aistudio/koi-kohaku-v3.png'),
+    backupAssetPath: withBase(
+      'assets/aistudio/Gemini_Generated_Image_dd5e0b462dacecd0_07c3fd83.png'
+    ),
     aspectRatio: 1664 / 2496,
     silhouetteScaleFactor: 0.953,
     personalityNote:
@@ -82,9 +90,10 @@ export const KOI_DEFINITIONS: KoiDefinition[] = [
     name: 'Platinum',
     japaneseName: '白金',
     varietyLabel: '2 白金 Platinum',
-    assetPath: '/assets/aistudio/koi-platinum-v3.png',
-    backupAssetPath:
-      '/assets/aistudio/Gemini_Generated_Image_a688d9d6d2d0ba67_2376ed30.png',
+    assetPath: withBase('assets/aistudio/koi-platinum-v3.png'),
+    backupAssetPath: withBase(
+      'assets/aistudio/Gemini_Generated_Image_a688d9d6d2d0ba67_2376ed30.png'
+    ),
     aspectRatio: 1664 / 2496,
     silhouetteScaleFactor: 1.0,
     personalityNote:
@@ -127,9 +136,10 @@ export const KOI_DEFINITIONS: KoiDefinition[] = [
     name: 'Tancho',
     japaneseName: '丹頂',
     varietyLabel: '3 丹頂 Tancho',
-    assetPath: '/assets/aistudio/koi-tancho-v3.png',
-    backupAssetPath:
-      '/assets/aistudio/Gemini_Generated_Image_4b6360a68a047fc8_c53b5eb4.png',
+    assetPath: withBase('assets/aistudio/koi-tancho-v3.png'),
+    backupAssetPath: withBase(
+      'assets/aistudio/Gemini_Generated_Image_4b6360a68a047fc8_c53b5eb4.png'
+    ),
     aspectRatio: 1664 / 2496,
     silhouetteScaleFactor: 0.976,
     personalityNote:
@@ -172,9 +182,10 @@ export const KOI_DEFINITIONS: KoiDefinition[] = [
     name: 'Orange Utsuri',
     japaneseName: '緋写り',
     varietyLabel: '4 緋写り Orange Utsuri',
-    assetPath: '/assets/aistudio/koi-orange-utsuri-v3.png',
-    backupAssetPath:
-      '/assets/aistudio/Gemini_Generated_Image_1eac740d6f613838_7250515a.png',
+    assetPath: withBase('assets/aistudio/koi-orange-utsuri-v3.png'),
+    backupAssetPath: withBase(
+      'assets/aistudio/Gemini_Generated_Image_1eac740d6f613838_7250515a.png'
+    ),
     aspectRatio: 1664 / 2496,
     silhouetteScaleFactor: 0.976,
     personalityNote:
@@ -217,9 +228,10 @@ export const KOI_DEFINITIONS: KoiDefinition[] = [
     name: 'Dark Utsuri',
     japaneseName: '黒写り',
     varietyLabel: '5 黒写り Dark Utsuri',
-    assetPath: '/assets/aistudio/koi-dark-utsuri-v3.png',
-    backupAssetPath:
-      '/assets/aistudio/Gemini_Generated_Image_ada15bbed9ea17aa_801be508.png',
+    assetPath: withBase('assets/aistudio/koi-dark-utsuri-v3.png'),
+    backupAssetPath: withBase(
+      'assets/aistudio/Gemini_Generated_Image_ada15bbed9ea17aa_801be508.png'
+    ),
     aspectRatio: 1664 / 2496,
     silhouetteScaleFactor: 0.953,
     personalityNote:
